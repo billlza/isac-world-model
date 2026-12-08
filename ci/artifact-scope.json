@@ -119,14 +119,14 @@
     },
     {
       "name": "filelock",
-      "version": "4.2.4",
+      "version": "4.3.0",
       "selected_wheels": {
-        "linux-x86_64-cp312": "filelock-4.2.4-py3-none-any.whl",
-        "linux-x86_64-cp313": "filelock-4.2.4-py3-none-any.whl",
-        "linux-x86_64-cp314": "filelock-4.2.4-py3-none-any.whl",
-        "macos-arm64-cp312": "filelock-4.2.4-py3-none-any.whl",
-        "macos-arm64-cp313": "filelock-4.2.4-py3-none-any.whl",
-        "macos-arm64-cp314": "filelock-4.2.4-py3-none-any.whl"
+        "linux-x86_64-cp312": "filelock-4.3.0-py3-none-any.whl",
+        "linux-x86_64-cp313": "filelock-4.3.0-py3-none-any.whl",
+        "linux-x86_64-cp314": "filelock-4.3.0-py3-none-any.whl",
+        "macos-arm64-cp312": "filelock-4.3.0-py3-none-any.whl",
+        "macos-arm64-cp313": "filelock-4.3.0-py3-none-any.whl",
+        "macos-arm64-cp314": "filelock-4.3.0-py3-none-any.whl"
       }
     },
     {
