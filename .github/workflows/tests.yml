@@ -124,9 +124,34 @@ jobs:
           path: validation/browser
           if-no-files-found: error
           retention-days: 14
+  matlab:
+    name: MATLAB / roadside multiuser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: matlab-actions/setup-matlab@561cd5a9cb2e0fad85552fa38f63101ac36c8e17 # v3.2.0
+        with:
+          release: R2026b
+      - name: Check MATLAB source and replay generated channels
+        uses: matlab-actions/run-command@3a38b0a384acc7d5809d8ba153596caa17e91ae8 # v3.4.0
+        with:
+          command: >-
+            cd('examples/roadside_isac');
+            issues = codeIssues(pwd,IncludeSubfolders=true);
+            disp(issues.Issues); assert(isempty(issues.Issues));
+            addpath('matlab','verification');
+            test_rf_latent;
+            run_paper('quick',fullfile(getenv('RUNNER_TEMP'),'roadside-quick'));
+            out = fullfile(getenv('RUNNER_TEMP'),'roadside-multiuser');
+            run_multiuser(out,2:8,3,54419,1.5,2);
+            test_multiuser(out);
+      - name: Independently verify pilot timing, power, service and reported metrics
+        run: python3 examples/roadside_isac/verification/verify_multiuser_run.py "$RUNNER_TEMP/roadside-multiuser"
   ci-gate:
     if: always()
-    needs: [python, native, quality, reproducibility, viewer]
+    needs: [python, native, quality, reproducibility, viewer, matlab]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -136,6 +161,7 @@ jobs:
           NATIVE_RESULT: ${{ needs.native.result }}
           QUALITY_RESULT: ${{ needs.quality.result }}
           REPRODUCIBILITY_RESULT: ${{ needs.reproducibility.result }}
+          MATLAB_RESULT: ${{ needs.matlab.result }}
           VIEWER_RESULT: ${{ needs.viewer.result }}
         run: |
           test "$PYTHON_RESULT" = success
@@ -143,3 +169,4 @@ jobs:
           test "$QUALITY_RESULT" = success
           test "$REPRODUCIBILITY_RESULT" = success
           test "$VIEWER_RESULT" = success
+          test "$MATLAB_RESULT" = success
