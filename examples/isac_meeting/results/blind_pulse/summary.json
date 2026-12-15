@@ -1,0 +1,805 @@
+{
+  "study": "Frozen paired trial on unseen synthetic MATLAB roads from the same simulator. Pulse inherits Loop world-model weights.",
+  "split": "blind",
+  "roads": 256,
+  "users": 8,
+  "frames_per_road": 12,
+  "frame_ms": 100,
+  "deadline_ms": 50,
+  "stages": "all covers 50, 100 and 200 MHz. wide covers 200 MHz. first and later split wide by frame zero versus frames 1 through 11.",
+  "service": "Outage means net delivery below 1.5 bit/s/Hz. Late frames deliver zero. total is mean delivered sum rate in Mbps. weak is mean per-road minimum user rate.",
+  "costs": "Mean normalized four-station transmit energy excludes late transmissions. offered includes them. Billed interstation bytes include unused prefetch and late costs. reserved is billed Mbps.",
+  "tenants": "A and B count failed rolling four-frame windows at aggregate floors of 1440 and 1920 Mbps.",
+  "windows_per_tenant": 2304,
+  "intervals": "5000 paired whole-road percentile resamples, exploratory unadjusted 95% intervals. Pulse minus reference arrays give estimate, lower and upper. Tenant arrays give endpoints only. Rate changes in pct and tenant failures are percentage points.",
+  "arms": {
+    "guarded": {
+      "A": 6,
+      "B": 50,
+      "weak": 143.1287531957777,
+      "granted_bytes": 40086118189,
+      "offered": 1.5003179598938134,
+      "all": {
+        "tests": 24576,
+        "miss": 3411,
+        "deadline": 0,
+        "omitted": 2931,
+        "air_fail": 470,
+        "quota": 10,
+        "late": 0,
+        "backup": 3,
+        "zero": 0,
+        "total_bytes": 45001793189,
+        "waste_bytes": 4915675000,
+        "pct": 13.87939453125,
+        "lower_pct": 13.06549072265625,
+        "upper_pct": 14.68505859375,
+        "energy": 1.5003179598938134,
+        "reserved": 1171.9216976302084,
+        "total": 1452.5353017553914,
+        "peak_ms": 48.545084
+      },
+      "wide": {
+        "tests": 8192,
+        "miss": 1329,
+        "deadline": 0,
+        "omitted": 1175,
+        "air_fail": 146,
+        "quota": 8,
+        "late": 0,
+        "backup": 2,
+        "zero": 0,
+        "total_bytes": 26136992826,
+        "waste_bytes": 4915675000,
+        "pct": 16.22314453125,
+        "lower_pct": 15.13671875,
+        "upper_pct": 17.32177734375,
+        "energy": 1.6775705627701927,
+        "reserved": 2041.9525645312497,
+        "total": 2286.589027670295,
+        "peak_ms": 48.545084
+      },
+      "first": {
+        "tests": 704,
+        "miss": 262,
+        "deadline": 0,
+        "omitted": 240,
+        "air_fail": 22,
+        "quota": 0,
+        "late": 0,
+        "backup": 0,
+        "zero": 0,
+        "total_bytes": 0,
+        "waste_bytes": 0,
+        "pct": 37.21590909090909,
+        "lower_pct": 35.22727272727274,
+        "upper_pct": 39.20454545454545,
+        "energy": 1.6830074127089392,
+        "reserved": 0.0,
+        "total": 1931.3170795877622,
+        "peak_ms": 33.648084
+      },
+      "later": {
+        "tests": 7488,
+        "miss": 1067,
+        "deadline": 0,
+        "omitted": 935,
+        "air_fail": 124,
+        "quota": 8,
+        "late": 0,
+        "backup": 2,
+        "zero": 0,
+        "total_bytes": 26136992826,
+        "waste_bytes": 4915675000,
+        "pct": 14.249465811965813,
+        "lower_pct": 13.152881316405262,
+        "upper_pct": 15.336024329086474,
+        "energy": 1.6770594059383448,
+        "reserved": 2233.9310107692304,
+        "total": 2319.9906638148063,
+        "peak_ms": 48.545084
+      }
+    },
+    "loop": {
+      "A": 6,
+      "B": 57,
+      "weak": 150.10467220527488,
+      "granted_bytes": 38380628377,
+      "offered": 1.444681969615604,
+      "all": {
+        "tests": 24576,
+        "miss": 2744,
+        "deadline": 0,
+        "omitted": 1952,
+        "air_fail": 704,
+        "quota": 88,
+        "late": 0,
+        "backup": 2,
+        "zero": 0,
+        "total_bytes": 41002678377,
+        "waste_bytes": 2622050000,
+        "pct": 11.165364583333334,
+        "lower_pct": 10.36376953125,
+        "upper_pct": 11.97509765625,
+        "energy": 1.4446819696156041,
+        "reserved": 1067.7780827343752,
+        "total": 1440.303573111595,
+        "peak_ms": 48.566306
+      },
+      "wide": {
+        "tests": 8192,
+        "miss": 1015,
+        "deadline": 0,
+        "omitted": 657,
+        "air_fail": 270,
+        "quota": 88,
+        "late": 0,
+        "backup": 0,
+        "zero": 0,
+        "total_bytes": 25359897127,
+        "waste_bytes": 2622050000,
+        "pct": 12.39013671875,
+        "lower_pct": 11.29150390625,
+        "upper_pct": 13.476867675781246,
+        "energy": 1.8044808356994815,
+        "reserved": 1981.2419630468748,
+        "total": 2346.0672445847276,
+        "peak_ms": 48.566306
+      },
+      "first": {
+        "tests": 704,
+        "miss": 262,
+        "deadline": 0,
+        "omitted": 235,
+        "air_fail": 27,
+        "quota": 0,
+        "late": 0,
+        "backup": 0,
+        "zero": 0,
+        "total_bytes": 0,
+        "waste_bytes": 0,
+        "pct": 37.21590909090909,
+        "lower_pct": 35.08522727272727,
+        "upper_pct": 39.48863636363637,
+        "energy": 1.2899598707510231,
+        "reserved": 0.0,
+        "total": 1790.1681907661448,
+        "peak_ms": 33.863958
+      },
+      "later": {
+        "tests": 7488,
+        "miss": 753,
+        "deadline": 0,
+        "omitted": 422,
+        "air_fail": 243,
+        "quota": 88,
+        "late": 0,
+        "backup": 0,
+        "zero": 0,
+        "total_bytes": 25359897127,
+        "waste_bytes": 2622050000,
+        "pct": 10.056089743589743,
+        "lower_pct": 8.980183119352278,
+        "upper_pct": 11.127741756099798,
+        "energy": 1.8528546016348064,
+        "reserved": 2167.512574957265,
+        "total": 2398.3312581916025,
+        "peak_ms": 48.566306
+      }
+    },
+    "pulse": {
+      "A": 8,
+      "B": 50,
+      "weak": 149.69025489428816,
+      "granted_bytes": 37785733157,
+      "offered": 1.4460646780428759,
+      "all": {
+        "tests": 24576,
+        "miss": 2722,
+        "deadline": 0,
+        "omitted": 1948,
+        "air_fail": 709,
+        "quota": 65,
+        "late": 0,
+        "backup": 13,
+        "zero": 0,
+        "total_bytes": 40254883157,
+        "waste_bytes": 2469150000,
+        "pct": 11.075846354166666,
+        "lower_pct": 10.26611328125,
+        "upper_pct": 11.881612141927082,
+        "energy": 1.446064678042876,
+        "reserved": 1048.3042488802082,
+        "total": 1437.4106379293396,
+        "peak_ms": 48.562042
+      },
+      "wide": {
+        "tests": 8192,
+        "miss": 997,
+        "deadline": 0,
+        "omitted": 661,
+        "air_fail": 271,
+        "quota": 65,
+        "late": 0,
+        "backup": 11,
+        "zero": 0,
+        "total_bytes": 24551930086,
+        "waste_bytes": 2469150000,
+        "pct": 12.17041015625,
+        "lower_pct": 11.0595703125,
+        "upper_pct": 13.257141113281246,
+        "energy": 1.7884828810011046,
+        "reserved": 1918.1195379687501,
+        "total": 2333.6649092776124,
+        "peak_ms": 48.562042
+      },
+      "first": {
+        "tests": 704,
+        "miss": 282,
+        "deadline": 0,
+        "omitted": 253,
+        "air_fail": 29,
+        "quota": 0,
+        "late": 0,
+        "backup": 11,
+        "zero": 0,
+        "total_bytes": 0,
+        "waste_bytes": 0,
+        "pct": 40.05681818181818,
+        "lower_pct": 37.5,
+        "upper_pct": 42.75568181818183,
+        "energy": 1.5256828950536225,
+        "reserved": 0.0,
+        "total": 1815.342053845747,
+        "peak_ms": 39.949833
+      },
+      "later": {
+        "tests": 7488,
+        "miss": 715,
+        "deadline": 0,
+        "omitted": 408,
+        "air_fail": 242,
+        "quota": 65,
+        "late": 0,
+        "backup": 0,
+        "zero": 0,
+        "total_bytes": 24551930086,
+        "waste_bytes": 2469150000,
+        "pct": 9.54861111111111,
+        "lower_pct": 8.501074135377396,
+        "upper_pct": 10.585258680986438,
+        "energy": 1.8131905719876202,
+        "reserved": 2098.4555629059832,
+        "total": 2382.396117907959,
+        "peak_ms": 48.562042
+      }
+    }
+  },
+  "pulse_minus": {
+    "guarded": {
+      "windows_saved": 20,
+      "windows_lost": 22,
+      "A_95_pp": [
+        -0.13020833333333331,
+        0.3472222222222222
+      ],
+      "B_95_pp": [
+        -0.5208333333333333,
+        0.5642361111111112
+      ],
+      "all": {
+        "saved": 1573,
+        "lost": 884,
+        "pct": [
+          -2.8035481770833335,
+          -3.08837890625,
+          -2.5227864583333335
+        ],
+        "energy": [
+          -0.054253281850937606,
+          -0.06978776761724512,
+          -0.03889220290490534
+        ],
+        "reserved": [
+          -123.61744875,
+          -135.93177107617186,
+          -110.55286207617189
+        ],
+        "total": [
+          -15.124663826051753,
+          -20.208134533044873,
+          -9.853118159356754
+        ]
+      },
+      "wide": {
+        "saved": 682,
+        "lost": 350,
+        "pct": [
+          -4.052734375,
+          -4.6142578125,
+          -3.47900390625
+        ],
+        "energy": [
+          0.11091231823091216,
+          0.08097877617315428,
+          0.14064851452484417
+        ],
+        "reserved": [
+          -123.83302656250001,
+          -152.4017247578125,
+          -95.23169900781251
+        ],
+        "total": [
+          47.07588160731753,
+          34.75543773333285,
+          59.574225058616186
+        ]
+      },
+      "first": {
+        "saved": 36,
+        "lost": 56,
+        "pct": [
+          2.840909090909091,
+          0.8522727272727275,
+          4.829545454545456
+        ],
+        "energy": [
+          -0.1573245176553165,
+          -0.23140717004738004,
+          -0.08192859508457606
+        ],
+        "reserved": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total": [
+          -115.97502574201553,
+          -161.50291725181037,
+          -73.0062519019719
+        ]
+      },
+      "later": {
+        "saved": 646,
+        "lost": 294,
+        "pct": [
+          -4.700854700854701,
+          -5.280748663101604,
+          -4.135436456505289
+        ],
+        "energy": [
+          0.13613116604927555,
+          0.10464635352706285,
+          0.16665365733636428
+        ],
+        "reserved": [
+          -135.47544786324787,
+          -167.1923945071676,
+          -104.20888868028356
+        ],
+        "total": [
+          62.40545409315224,
+          50.42249678439619,
+          74.36246877750119
+        ]
+      }
+    },
+    "loop": {
+      "windows_saved": 10,
+      "windows_lost": 5,
+      "A_95_pp": [
+        0.0,
+        0.2170138888888889
+      ],
+      "B_95_pp": [
+        -0.6076388888888888,
+        -0.043402777777777776
+      ],
+      "all": {
+        "saved": 439,
+        "lost": 417,
+        "pct": [
+          -0.08951822916666667,
+          -0.2685546875,
+          0.08544921875
+        ],
+        "energy": [
+          0.001382708427271933,
+          -0.005413057906470734,
+          0.0082932511784177
+        ],
+        "reserved": [
+          -19.47383385416667,
+          -27.026081029947918,
+          -12.149722817708337
+        ],
+        "total": [
+          -2.8929351822553855,
+          -5.602824444545979,
+          -0.16675037663176506
+        ]
+      },
+      "wide": {
+        "saved": 257,
+        "lost": 239,
+        "pct": [
+          -0.2197265625,
+          -0.6591796875,
+          0.2197265625
+        ],
+        "energy": [
+          -0.015997954698376518,
+          -0.03254093974726603,
+          0.001217219305490249
+        ],
+        "reserved": [
+          -63.122425078125005,
+          -84.32637641796875,
+          -42.21812394921877
+        ],
+        "total": [
+          -12.402335307114704,
+          -19.59179423174195,
+          -4.954581798098859
+        ]
+      },
+      "first": {
+        "saved": 31,
+        "lost": 51,
+        "pct": [
+          2.840909090909091,
+          0.8522727272727273,
+          4.971590909090909
+        ],
+        "energy": [
+          0.2357230243025995,
+          0.15792061638800683,
+          0.32200036560997347
+        ],
+        "reserved": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total": [
+          25.173863079602203,
+          -19.261489646489526,
+          67.56284077402083
+        ]
+      },
+      "later": {
+        "saved": 226,
+        "lost": 188,
+        "pct": [
+          -0.5074786324786325,
+          -0.9532760472610097,
+          -0.06684313439828149
+        ],
+        "energy": [
+          -0.03966402964718622,
+          -0.05576518736750763,
+          -0.02336715862132578
+        ],
+        "reserved": [
+          -69.05701205128206,
+          -91.97391545154059,
+          -46.22525035256743
+        ],
+        "total": [
+          -15.935140283643658,
+          -22.755670630638246,
+          -9.044898706217
+        ]
+      }
+    }
+  },
+  "checks": {
+    "wide_below_10": false,
+    "lower_first_200_vs_guarded": false,
+    "lower_all_200_vs_guarded": true,
+    "energy_not_higher_vs_guarded": true,
+    "bytes_not_higher_vs_guarded": true,
+    "tenant_A_not_higher_vs_guarded": false,
+    "tenant_B_not_higher_vs_guarded": true,
+    "lower_first_200_vs_loop": false,
+    "lower_all_200_vs_loop": true,
+    "energy_not_higher_vs_loop": false,
+    "bytes_not_higher_vs_loop": true,
+    "tenant_A_not_higher_vs_loop": false,
+    "tenant_B_not_higher_vs_loop": true
+  },
+  "missed_targets": [
+    "wide_below_10",
+    "lower_first_200_vs_guarded",
+    "tenant_A_not_higher_vs_guarded",
+    "lower_first_200_vs_loop",
+    "energy_not_higher_vs_loop",
+    "tenant_A_not_higher_vs_loop"
+  ],
+  "max_miss_below_10": 819,
+  "extra_misses_above_target": 178,
+  "cold_start": {
+    "source": 2048,
+    "eligible": 706,
+    "tests": 5648,
+    "interstation_bytes": 0,
+    "arms": {
+      "guarded": {
+        "miss": 2094,
+        "pct": {
+          "mean": 37.07507082152974,
+          "ci95": [
+            36.242917847025495,
+            37.92492917847026
+          ]
+        },
+        "A": 1108,
+        "B": 986,
+        "energy": {
+          "mean": 1.6977562158318125,
+          "ci95": [
+            1.6791439311802145,
+            1.716595535745152
+          ]
+        },
+        "peak_ms": 18.6705,
+        "skipped": 0,
+        "over50": 0
+      },
+      "loop": {
+        "miss": 2109,
+        "pct": {
+          "mean": 37.34065155807365,
+          "ci95": [
+            36.47308781869688,
+            38.24406869688384
+          ]
+        },
+        "A": 1127,
+        "B": 982,
+        "energy": {
+          "mean": 1.3666035384505846,
+          "ci95": [
+            1.3420432158598918,
+            1.3910483747657476
+          ]
+        },
+        "peak_ms": 35.66025,
+        "skipped": 9,
+        "over50": 0
+      },
+      "pulse": {
+        "miss": 2096,
+        "pct": {
+          "mean": 37.110481586402265,
+          "ci95": [
+            36.26062322946176,
+            37.9957507082153
+          ]
+        },
+        "A": 1123,
+        "B": 973,
+        "energy": {
+          "mean": 1.4636256356364445,
+          "ci95": [
+            1.4393593633029238,
+            1.4884918480236298
+          ]
+        },
+        "peak_ms": 39.497375,
+        "skipped": 0,
+        "over50": 0
+      }
+    },
+    "pairs": {
+      "guarded": {
+        "pp": {
+          "mean": 0.03541076487252125,
+          "ci95": [
+            -0.31869688385269124,
+            0.3895184135977337
+          ]
+        },
+        "energy": {
+          "mean": -0.23413058019536806,
+          "ci95": [
+            -0.25677337870673905,
+            -0.21211327180604628
+          ]
+        },
+        "higher": 0,
+        "saved": 310,
+        "lost": 312,
+        "A_pp": {
+          "mean": 0.5311614730878187,
+          "ci95": [
+            -0.4603399433427762,
+            1.5226628895184136
+          ]
+        },
+        "B_pp": {
+          "mean": -0.4603399433427762,
+          "ci95": [
+            -1.4164305949008498,
+            0.49575070821529743
+          ]
+        }
+      },
+      "loop": {
+        "pp": {
+          "mean": -0.2301699716713881,
+          "ci95": [
+            -0.56657223796034,
+            0.12393767705382436
+          ]
+        },
+        "energy": {
+          "mean": 0.09702209718585986,
+          "ci95": [
+            0.07861461715405793,
+            0.11610353670250362
+          ]
+        },
+        "higher": 338,
+        "saved": 185,
+        "lost": 172,
+        "A_pp": {
+          "mean": -0.141643059490085,
+          "ci95": [
+            -0.8498583569405099,
+            0.56657223796034
+          ]
+        },
+        "B_pp": {
+          "mean": -0.31869688385269124,
+          "ci95": [
+            -1.0269121813031161,
+            0.3895184135977337
+          ]
+        }
+      }
+    },
+    "scope": "Separate first-frame physical evaluation conditioned on 200 MHz starts. No rolling windows or end-to-end deadline claims. A and B count missed user services. Single-site waveforms have no user-copy bytes. 5000 paired road resamples."
+  },
+  "timed_first": {
+    "source": 768,
+    "eligible": 262,
+    "tests": 2096,
+    "deadline_ms": 50,
+    "cutoff_ms": 38,
+    "arms": {
+      "guarded": {
+        "A": 416,
+        "B": 391,
+        "late": 0,
+        "backup": 5,
+        "miss": 807,
+        "scored": 0,
+        "changed": 0,
+        "energy": 1.6704436718058933,
+        "pct": [
+          38.50190839694657,
+          37.0706106870229,
+          39.93320610687023
+        ],
+        "mean_ms": 28.0887141870229,
+        "p95_ms": 32.86339195,
+        "peak_ms": 33.750291
+      },
+      "loop": {
+        "A": 431,
+        "B": 406,
+        "late": 0,
+        "backup": 14,
+        "miss": 837,
+        "scored": 49,
+        "changed": 40,
+        "energy": 1.3232384085357898,
+        "pct": [
+          39.93320610687023,
+          38.454198473282446,
+          41.45992366412214
+        ],
+        "mean_ms": 29.722092095419846,
+        "p95_ms": 33.07416875,
+        "peak_ms": 39.648166
+      },
+      "pulse": {
+        "A": 444,
+        "B": 413,
+        "late": 0,
+        "backup": 25,
+        "miss": 857,
+        "scored": 92,
+        "changed": 59,
+        "energy": 1.5882437890299457,
+        "pct": [
+          40.88740458015267,
+          39.16984732824427,
+          42.70038167938932
+        ],
+        "mean_ms": 31.264536419847325,
+        "p95_ms": 37.70149969999999,
+        "peak_ms": 43.204917
+      },
+      "sprint": {
+        "A": 418,
+        "B": 400,
+        "late": 0,
+        "backup": 15,
+        "miss": 818,
+        "scored": 20,
+        "changed": 18,
+        "energy": 1.647492336211768,
+        "pct": [
+          39.02671755725191,
+          37.45229007633588,
+          40.60114503816794
+        ],
+        "mean_ms": 28.71394308396947,
+        "p95_ms": 33.37116635,
+        "peak_ms": 34.798875
+      }
+    },
+    "pairs": {
+      "guarded": {
+        "pp": [
+          0.5248091603053435,
+          -0.42938931297709926,
+          1.5267175572519085
+        ],
+        "backup_pp": [
+          3.816793893129771,
+          1.1450381679389312,
+          6.870229007633588
+        ],
+        "energy": [
+          -0.02295133559412519,
+          -0.04827225311230863,
+          0.001983746821560687
+        ],
+        "saved": 71,
+        "lost": 82
+      },
+      "loop": {
+        "pp": [
+          -0.9064885496183206,
+          -2.1946564885496183,
+          0.33396946564885494
+        ],
+        "backup_pp": [
+          0.3816793893129771,
+          -3.435114503816794,
+          4.198473282442748
+        ],
+        "energy": [
+          0.3242539276759784,
+          0.28845341031426747,
+          0.3594856503083713
+        ],
+        "saved": 113,
+        "lost": 94
+      },
+      "pulse": {
+        "pp": [
+          -1.8606870229007633,
+          -3.482824427480916,
+          -0.3816793893129771
+        ],
+        "backup_pp": [
+          -3.816793893129771,
+          -8.01526717557252,
+          0.3816793893129771
+        ],
+        "energy": [
+          0.05924854718182239,
+          0.026054094301819482,
+          0.09425384747931112
+        ],
+        "saved": 142,
+        "lost": 103
+      }
+    },
+    "scope": "Post-primary fresh roads. Only the initial 200 MHz frame is executed with live timing, backup takeover, payment and acknowledgement. Sprint adds early search exits. No 12-frame validation of Sprint. Paired changes are Sprint minus reference."
+  }
+}
