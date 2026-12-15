@@ -30,6 +30,8 @@ jobs:
         run: |
           uv python install '${{ matrix.python }}'
           uv sync --locked --extra dev --python '${{ matrix.python }}'
+      - name: Test causal roster selection and replay the paired study statistics
+        run: .venv/bin/python -B -m unittest discover -s examples/isac_meeting/candidate -p 'test_*.py' -v
       - name: Required Python CI
         run: .venv/bin/python scripts/ci.py --profile python --out validation/python
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -150,6 +152,10 @@ jobs:
             disp(issues.Issues); assert(isempty(issues.Issues));
             s = meeting_isac(false,"meeting.png");
             disp(s.service); disp(s.users); disp(s.windows);
+            r = review_isac(); disp(r.sharedEffect); disp(r.choices); disp(r.routing.causes);
+            assert(height(r.routing.baseline)==22 && height(r.routing.pairs)==88);
+            p = paired_isac(false,"paired.png"); disp(p.primary); disp(p.additional);
+            img = imfinfo("paired.png"); assert(img.Width>1000 && img.Height>600);
             img = imfinfo("meeting.png"); assert(img.Width>1000 && img.Height>600);
       - name: Save the MATLAB figure, source and synthetic tables
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

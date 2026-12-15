@@ -1,0 +1,68 @@
+{
+  "split": "primary",
+  "roads": 128,
+  "wide_tests": 4096,
+  "saved_by_user": [
+    2,
+    6,
+    4,
+    4,
+    2,
+    6,
+    5,
+    3
+  ],
+  "lost_by_user": [
+    2,
+    0,
+    2,
+    0,
+    2,
+    3,
+    3,
+    2
+  ],
+  "guarded": {
+    "miss": 635,
+    "all_miss": 1724,
+    "total": 1452.5549528419172,
+    "weak": 143.72119119271497,
+    "late": 0,
+    "peak_ms": 48.544831,
+    "zero": 0,
+    "backup": 0,
+    "reserved": 1150.8219163020833,
+    "adjusted": 0,
+    "executed": 0,
+    "A": 4,
+    "B": 27,
+    "pct": 15.5029296875
+  },
+  "roster": {
+    "miss": 617,
+    "all_miss": 1706,
+    "total": 1457.0859185531572,
+    "weak": 145.25902015554806,
+    "late": 0,
+    "peak_ms": 48.535205,
+    "zero": 0,
+    "backup": 0,
+    "reserved": 1160.3418292708334,
+    "adjusted": 30,
+    "executed": 30,
+    "A": 4,
+    "B": 27,
+    "pct": 15.0634765625
+  },
+  "saved": 32,
+  "lost": 14,
+  "all_saved": 49,
+  "all_lost": 31,
+  "windows_saved": 0,
+  "windows_lost": 0,
+  "change_pp": -0.439453125,
+  "exploratory_road_bootstrap_95_pp": [
+    -0.732421875,
+    -0.1953125
+  ]
+}
