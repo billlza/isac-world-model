@@ -134,6 +134,30 @@ jobs:
       - uses: matlab-actions/setup-matlab@561cd5a9cb2e0fad85552fa38f63101ac36c8e17 # v3.2.0
         with:
           release: R2026b
+      - name: Check synthetic ISAC inputs and install Chinese chart fonts
+        working-directory: examples/isac_meeting
+        run: |
+          sha256sum -c inputs.sha256
+          python3 verify_results.py
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Redraw the four-site MATLAB comparison from archived tables
+        uses: matlab-actions/run-command@3a38b0a384acc7d5809d8ba153596caa17e91ae8 # v3.4.0
+        with:
+          command: >-
+            cd('examples/isac_meeting');
+            issues = codeIssues(pwd,IncludeSubfolders=true);
+            disp(issues.Issues); assert(isempty(issues.Issues));
+            s = meeting_isac(false,"meeting.png");
+            disp(s.service); disp(s.users); disp(s.windows);
+            img = imfinfo("meeting.png"); assert(img.Width>1000 && img.Height>600);
+      - name: Save the MATLAB figure, source and synthetic tables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: isac-meeting
+          path: examples/isac_meeting/
+          if-no-files-found: error
+          retention-days: 14
       - name: Check MATLAB source and replay generated channels
         uses: matlab-actions/run-command@3a38b0a384acc7d5809d8ba153596caa17e91ae8 # v3.4.0
         with:
