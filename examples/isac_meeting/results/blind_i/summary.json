@@ -1,0 +1,194 @@
+{
+  "study": "Paired synthetic MATLAB road trial, frozen candidate I",
+  "split": "blind",
+  "roads": 256,
+  "users": 8,
+  "frames_per_band_per_road": 4,
+  "deadline_ms": 50,
+  "outage_rule": "Net delivery below 1.5 bit/s/Hz per user and frame. Late frames deliver zero.",
+  "energy_rule": "Mean normalized transmit energy summed over four stations. All-band means include 12 frames per road.",
+  "bootstrap_95": "5000 paired whole-road percentile resamples, exploratory, unadjusted. Differences are candidate I minus guarded.",
+  "checks": {
+    "wide_below_10": false,
+    "mean_energy_not_higher": true,
+    "billed_bytes_not_higher": true
+  },
+  "all_three_observed": false,
+  "max_miss_below_10_percent": 819,
+  "excess_misses": 155,
+  "batches": [
+    {
+      "roads": 128,
+      "guarded_miss": 624,
+      "candidate_miss": 464,
+      "saved": 323,
+      "lost": 163
+    },
+    {
+      "roads": 128,
+      "guarded_miss": 669,
+      "candidate_miss": 510,
+      "saved": 332,
+      "lost": 173
+    }
+  ],
+  "paired_200": {
+    "saved": 655,
+    "lost": 336,
+    "roads_improved": 182,
+    "roads_worse": 17,
+    "roads_tied": 57,
+    "change_pp": -3.89404296875,
+    "change_interval_pp": [
+      -4.4189453125,
+      -3.4054565429687544
+    ]
+  },
+  "bands_mhz": {
+    "50": {
+      "guarded": {
+        "tests": 8192,
+        "miss": 851,
+        "total_bytes": 6870360625,
+        "waste_bytes": 0,
+        "late": 0,
+        "backup": 0,
+        "pct": 10.38818359375,
+        "energy": 1.315779520699845,
+        "peak_ms": 37.0445
+      },
+      "candidate_I": {
+        "tests": 8192,
+        "miss": 785,
+        "total_bytes": 6038678750,
+        "waste_bytes": 0,
+        "late": 0,
+        "backup": 0,
+        "pct": 9.58251953125,
+        "energy": 0.9408338258148876,
+        "peak_ms": 36.495208
+      },
+      "energy_change": -0.3749456948849574,
+      "energy_change_interval": [
+        -0.39261639968514,
+        -0.3566128842259891
+      ]
+    },
+    "100": {
+      "guarded": {
+        "tests": 8192,
+        "miss": 1233,
+        "total_bytes": 11720461250,
+        "waste_bytes": 0,
+        "late": 0,
+        "backup": 0,
+        "pct": 15.05126953125,
+        "energy": 1.5295753064700477,
+        "peak_ms": 43.821333
+      },
+      "candidate_I": {
+        "tests": 8192,
+        "miss": 964,
+        "total_bytes": 8979443750,
+        "waste_bytes": 0,
+        "late": 0,
+        "backup": 0,
+        "pct": 11.767578125,
+        "energy": 1.41334368422203,
+        "peak_ms": 38.813833
+      },
+      "energy_change": -0.116231622248018,
+      "energy_change_interval": [
+        -0.13983599591896728,
+        -0.09249326703593512
+      ]
+    },
+    "200": {
+      "guarded": {
+        "tests": 8192,
+        "miss": 1293,
+        "total_bytes": 24501895969,
+        "waste_bytes": 2945000000,
+        "late": 0,
+        "backup": 0,
+        "pct": 15.78369140625,
+        "energy": 1.689141282453964,
+        "peak_ms": 48.541497,
+        "outage_interval_pct": [
+          14.6728515625,
+          16.943359375
+        ]
+      },
+      "candidate_I": {
+        "tests": 8192,
+        "miss": 974,
+        "total_bytes": 24411818065,
+        "waste_bytes": 989350000,
+        "late": 0,
+        "backup": 0,
+        "pct": 11.8896484375,
+        "energy": 1.8177414820583189,
+        "peak_ms": 48.560287,
+        "outage_interval_pct": [
+          10.7666015625,
+          13.02490234375
+        ]
+      },
+      "energy_change": 0.12860019960435498,
+      "energy_change_interval": [
+        0.09530614571330788,
+        0.1631955405716533
+      ]
+    },
+    "all": {
+      "guarded": {
+        "tests": 24576,
+        "miss": 3377,
+        "total_bytes": 43092717844,
+        "waste_bytes": 2945000000,
+        "late": 0,
+        "backup": 0,
+        "pct": 13.741048177083334,
+        "energy": 1.5114987032079523,
+        "peak_ms": 48.541497,
+        "total_mbps": 1456.5338527546514,
+        "weakest_mbps": 144.50759880699593
+      },
+      "candidate_I": {
+        "tests": 24576,
+        "miss": 2723,
+        "total_bytes": 39429940565,
+        "waste_bytes": 989350000,
+        "late": 0,
+        "backup": 0,
+        "pct": 11.079915364583334,
+        "energy": 1.3906396640317453,
+        "peak_ms": 48.560287,
+        "total_mbps": 1439.7920961573432,
+        "weakest_mbps": 152.42014597436383
+      },
+      "energy_change": -0.12085903917620681,
+      "energy_change_interval": [
+        -0.1374782772244502,
+        -0.10423006809615237
+      ]
+    }
+  },
+  "tenant_windows": {
+    "A": {
+      "windows": 2304,
+      "before": 19,
+      "after": 20,
+      "saved": 6,
+      "lost": 7
+    },
+    "B": {
+      "windows": 2304,
+      "before": 49,
+      "after": 83,
+      "saved": 5,
+      "lost": 39
+    },
+    "definition": "Overlapping four-frame windows, all bands. Before is guarded. After is candidate I. Counts measure failed windows."
+  }
+}
