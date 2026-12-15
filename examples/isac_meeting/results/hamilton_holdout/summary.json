@@ -1,0 +1,133 @@
+{
+  "study": "Paired 200 MHz closed-loop holdout on new synthetic roads in the original layout",
+  "scope": "Offline dense teacher, distilled online first-frame student. The other Pulse controller settings were held fixed.",
+  "road_count": 256,
+  "frames_per_road": 12,
+  "users": 8,
+  "deadline_ms": 50,
+  "frame_ms": 100,
+  "threshold_mbps": 300,
+  "window_length": 4,
+  "tenant_window_thresholds_mbps": [
+    1440,
+    1920
+  ],
+  "bootstrap": "5000 paired road draws, pointwise 95% percentile intervals. First-frame analysis uses eligible roads only.",
+  "validation": {
+    "parameters": 3001918500,
+    "epochs": 6,
+    "best_epoch": 6,
+    "before": {
+      "first_mae": 0.30480849742889404,
+      "mae": 0.41955649852752686,
+      "brier": 0.11679302155971527,
+      "first_brier": 0.09841907024383545,
+      "first_worst2": 0.6423192024230957,
+      "first_odd": 0.3200252950191498,
+      "first_even": 0.2895916700363159
+    },
+    "after": {
+      "first_mae": 0.2673267126083374,
+      "mae": 0.40387725830078125,
+      "brier": 0.09136204421520233,
+      "first_brier": 0.057898178696632385,
+      "first_worst2": 0.5513247847557068,
+      "first_odd": 0.2845914959907532,
+      "first_even": 0.25006192922592163
+    }
+  },
+  "arms": {
+    "guarded": {
+      "whole_200_miss": 1304,
+      "whole_200_tests": 8192,
+      "whole_200_pct": 15.91796875,
+      "k0_200_miss": 261,
+      "k0_200_tests": 704,
+      "k0_200_pct": 37.07386363636363,
+      "k1_11_200_miss": 1043,
+      "k1_11_200_tests": 7488,
+      "k1_11_200_pct": 13.928952991452991,
+      "whole_200_A_miss": 641,
+      "whole_200_B_miss": 663,
+      "k0_200_A_miss": 145,
+      "k0_200_B_miss": 116,
+      "A": 17,
+      "B": 56,
+      "total_bytes": 43658147223,
+      "waste_bytes": 2832500000,
+      "reserved": 1136.9309172656249,
+      "energy": 1.5098319458498661,
+      "reserved_200": 1901.4411892968747,
+      "energy_200": 1.7025632913934388,
+      "late": 0,
+      "backup": 0
+    },
+    "pulse": {
+      "whole_200_miss": 976,
+      "whole_200_tests": 8192,
+      "whole_200_pct": 11.9140625,
+      "k0_200_miss": 269,
+      "k0_200_tests": 704,
+      "k0_200_pct": 38.21022727272727,
+      "k1_11_200_miss": 707,
+      "k1_11_200_tests": 7488,
+      "k1_11_200_pct": 9.441773504273504,
+      "whole_200_A_miss": 482,
+      "whole_200_B_miss": 494,
+      "k0_200_A_miss": 146,
+      "k0_200_B_miss": 123,
+      "A": 15,
+      "B": 66,
+      "total_bytes": 38397233498,
+      "waste_bytes": 745400000,
+      "reserved": 999.9279556770831,
+      "energy": 1.4379143578306939,
+      "reserved_200": 1767.7002732812502,
+      "energy_200": 1.7638770074979166,
+      "late": 0,
+      "backup": 2
+    },
+    "hamilton": {
+      "whole_200_miss": 971,
+      "whole_200_tests": 8192,
+      "whole_200_pct": 11.85302734375,
+      "k0_200_miss": 266,
+      "k0_200_tests": 704,
+      "k0_200_pct": 37.78409090909091,
+      "k1_11_200_miss": 705,
+      "k1_11_200_tests": 7488,
+      "k1_11_200_pct": 9.415064102564102,
+      "whole_200_A_miss": 489,
+      "whole_200_B_miss": 482,
+      "k0_200_A_miss": 150,
+      "k0_200_B_miss": 116,
+      "A": 15,
+      "B": 65,
+      "total_bytes": 38368788581,
+      "waste_bytes": 730425000,
+      "reserved": 999.1872026302086,
+      "energy": 1.4377151588636659,
+      "reserved_200": 1765.5995473437504,
+      "energy_200": 1.7635114867650659,
+      "late": 0,
+      "backup": 2
+    }
+  },
+  "hamilton_minus_pulse": {
+    "whole_200_change_pp": -0.06103515625,
+    "whole_200_95_pp": [
+      -0.146484375,
+      0.0244140625
+    ],
+    "whole_200_saved": 22,
+    "whole_200_lost": 17,
+    "k0_200_change_pp": -0.42613636363636687,
+    "k0_200_95_pp": [
+      -1.1363636363636331,
+      0.14204545454545325
+    ],
+    "k0_200_saved": 12,
+    "k0_200_lost": 9
+  },
+  "limits": "Neither paired outage interval rules out no change. The 10% target was missed. Tenant A had more 200 MHz outages than Pulse. Tenant B had more failed windows than guarded. Only the all-band energy budget matched or beat guarded."
+}
