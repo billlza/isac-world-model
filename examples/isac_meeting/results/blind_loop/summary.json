@@ -1,0 +1,272 @@
+{
+  "study": "Frozen three-arm paired trial on unseen synthetic MATLAB roads from the same simulator.",
+  "split": "blind",
+  "roads": 256,
+  "users": 8,
+  "frames_per_road": 12,
+  "frame_ms": 100,
+  "deadline_ms": 50,
+  "outage_rule": "Net delivery below 1.5 bit/s/Hz per user and frame. Late frames deliver zero.",
+  "metrics": "miss and pct cover all 200 MHz frames. k0 requires 200 MHz at frame zero. all_miss and its four causes cover all bands.",
+  "tests_200": 8192,
+  "k0_tests_200": 584,
+  "resources": "Mean normalized transmit energy summed over four stations and billed interstation bytes including waste. reserved is mean Mbps. Unsuffixed costs cover all bands.",
+  "tenants": "A and B count failed rolling four-frame windows at unchanged aggregate floors of 1440 and 1920 Mbps.",
+  "windows_per_tenant": 2304,
+  "intervals": "Exploratory unadjusted 95% percentile intervals from 5000 paired road resamples. Main contrasts are Loop minus each reference. pp means percentage points.",
+  "arms": {
+    "guarded": {
+      "miss": 1223,
+      "pct": 14.92919921875,
+      "lower_pct": 13.83056640625,
+      "upper_pct": 16.015930175781246,
+      "k0_200_miss": 210,
+      "k1_11_200_miss": 1013,
+      "all_miss": 3254,
+      "deadline": 0,
+      "omitted": 2857,
+      "air_fail": 397,
+      "quota": 0,
+      "A": 7,
+      "B": 41,
+      "energy": 1.507792358598886,
+      "total_bytes": 43445668721,
+      "waste_bytes": 2727975000,
+      "reserved": 1131.3976229427083,
+      "energy_200": 1.6882926414893311,
+      "bytes_200": 24657388721,
+      "late": 0,
+      "backup": 0,
+      "peak_ms": 48.536579
+    },
+    "I": {
+      "miss": 894,
+      "pct": 10.9130859375,
+      "lower_pct": 9.77783203125,
+      "upper_pct": 12.060546875,
+      "k0_200_miss": 233,
+      "k1_11_200_miss": 661,
+      "all_miss": 2611,
+      "deadline": 8,
+      "omitted": 1973,
+      "air_fail": 610,
+      "quota": 20,
+      "A": 10,
+      "B": 78,
+      "energy": 1.3852231132183181,
+      "total_bytes": 39325505297,
+      "waste_bytes": 825400000,
+      "reserved": 1024.1017004427083,
+      "energy_200": 1.816321118460743,
+      "bytes_200": 24307917172,
+      "late": 1,
+      "backup": 2,
+      "peak_ms": 90.662875
+    },
+    "loop": {
+      "miss": 883,
+      "pct": 10.77880859375,
+      "lower_pct": 9.65576171875,
+      "upper_pct": 11.9140625,
+      "k0_200_miss": 221,
+      "k1_11_200_miss": 662,
+      "all_miss": 2551,
+      "deadline": 0,
+      "omitted": 1918,
+      "air_fail": 618,
+      "quota": 15,
+      "A": 5,
+      "B": 36,
+      "energy": 1.4455968850524106,
+      "total_bytes": 39688938882,
+      "waste_bytes": 798450000,
+      "reserved": 1033.56611671875,
+      "energy_200": 1.8126455887481852,
+      "bytes_200": 24167018882,
+      "late": 0,
+      "backup": 0,
+      "peak_ms": 48.608245
+    }
+  },
+  "loop_minus": {
+    "guarded": {
+      "saved": 665,
+      "lost": 325,
+      "k0_200_saved": 45,
+      "k0_200_lost": 56,
+      "whole_200_95_pp": [
+        -4.69970703125,
+        -3.6251831054687544
+      ],
+      "k0_200_95_pp": [
+        0.3424657534246576,
+        3.424657534246575
+      ],
+      "A_95_pp": [
+        -0.3472222222222222,
+        0.1736111111111111
+      ],
+      "B_95_pp": [
+        -0.6076388888888888,
+        0.21701388888888884
+      ],
+      "energy_change_95": [
+        -0.07740567871072954,
+        -0.04720022664289957
+      ],
+      "reserved_change_95_mbps": [
+        -112.13080125065105,
+        -84.10165645833332
+      ]
+    },
+    "I": {
+      "saved": 130,
+      "lost": 119,
+      "k0_200_saved": 52,
+      "k0_200_lost": 40,
+      "whole_200_95_pp": [
+        -0.341796875,
+        0.0732421875
+      ],
+      "k0_200_95_pp": [
+        -3.4246575342465753,
+        -0.6849315068493151
+      ],
+      "A_95_pp": [
+        -0.4340277777777778,
+        0.0
+      ],
+      "B_95_pp": [
+        -2.34375,
+        -1.345486111111111
+      ],
+      "energy_change_95": [
+        0.053897316759378054,
+        0.06697954213849888
+      ],
+      "reserved_change_95_mbps": [
+        4.8230910638020905,
+        13.983932814453132
+      ]
+    }
+  },
+  "max_miss_below_10": 819,
+  "extra_misses_above_target": 64,
+  "checks": {
+    "wide_below_10": false,
+    "lower_first_200_vs_guarded": false,
+    "lower_all_200_vs_guarded": true,
+    "energy_not_higher_vs_guarded": true,
+    "bytes_not_higher_vs_guarded": true,
+    "tenant_A_not_higher_vs_guarded": true,
+    "tenant_B_not_higher_vs_guarded": true,
+    "lower_first_200_vs_I": true,
+    "lower_all_200_vs_I": true,
+    "energy_not_higher_vs_I": false,
+    "bytes_not_higher_vs_I": false,
+    "tenant_A_not_higher_vs_I": true,
+    "tenant_B_not_higher_vs_I": true
+  },
+  "first_frame_model": {
+    "scope": "Dense offline teacher trained from random weights. The live Loop controller uses a distilled student and three scorers. Parameter counts exclude the existing pipeline.",
+    "teacher_parameters": 3001918500,
+    "layers": 24,
+    "group": 4,
+    "passes": 2,
+    "training_roads": 896,
+    "epochs": 3,
+    "batch": 32,
+    "updates": 84,
+    "teacher_cpu_ms": [
+      406.2147093936801,
+      409.69345811754465,
+      400.16812505200505
+    ],
+    "student_and_scorer_parameters": 82695,
+    "live": {
+      "eligible": 73,
+      "scored": 70,
+      "changed": 67
+    },
+    "offline": "Log-power MAE over all blind roads. Air-only hits use fixed candidates at 200 MHz in frame zero without the delivery clock. Pass one truncates the same teacher.",
+    "hold_mae": 0.4366196393966675,
+    "predictions": {
+      "pass1": {
+        "log_mae": 0.43015220761299133,
+        "hits": 365
+      },
+      "pass2": {
+        "log_mae": 0.4032424986362457,
+        "hits": 364
+      },
+      "student": {
+        "log_mae": 0.39275893568992615,
+        "hits": 364
+      }
+    },
+    "mae_delta": {
+      "pass2_minus_pass1": {
+        "mean": -0.026909705251455307,
+        "ci95": [
+          -0.02901531718671322,
+          -0.024822289776057004
+        ]
+      },
+      "student_minus_pass2": {
+        "mean": -0.010483578778803349,
+        "ci95": [
+          -0.011420965590514243,
+          -0.009546352550387383
+        ]
+      }
+    },
+    "student_minus_pass2_outage_95_pp": [
+      -0.684931506849315,
+      1.0273972602739727
+    ],
+    "masked_hits": 363,
+    "student_minus_masked_outage_95_pp": [
+      -0.5136986301369864,
+      0.0
+    ]
+  },
+  "extension": {
+    "scope": "Separate fresh roads after the main trial. Only single-site 200 MHz frame zero. Local compute only. Proxies omit timed fallback. No end-to-end or rolling tenant outcome.",
+    "roads": 1024,
+    "eligible": 376,
+    "tests": 3008,
+    "interstation_bytes": 0,
+    "hits": {
+      "original": 1879,
+      "I_proxy": 1827,
+      "loop_proxy": 1891,
+      "expanded": 1899
+    },
+    "expanded_minus_outage_95_pp": {
+      "original": [
+        -1.0638297872340425,
+        -0.26595744680851063
+      ],
+      "I_proxy": [
+        -3.0252659574468086,
+        -1.761968085106383
+      ],
+      "loop_proxy": [
+        -0.7313829787234043,
+        0.16622340425531915
+      ]
+    },
+    "cost": {
+      "original": {
+        "energy": 1.6848591309430088,
+        "peak_ms": 18.791167,
+        "over50": 0
+      },
+      "expanded": {
+        "energy": 1.428199293151716,
+        "peak_ms": 40.358125,
+        "over50": 0
+      }
+    }
+  }
+}
